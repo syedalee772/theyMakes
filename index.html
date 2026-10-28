@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THEY MAKES // Design Style & AI Direction Studio</title>
+  <link rel="icon" type="image/svg+xml" href="they-makes-profile-picture.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3.0">
+</head>
+<body>
+  <!-- Ambient Dynamic Lighting Layer -->
+  <div class="ambient-glow" id="ambientGlow"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- Main Split-Screen Container -->
+  <div class="split-app">
+
+    <!-- ========================================================
+         LEFT HALF: DESIGN PICKER, SEARCH, CURATION & AI PROMPTS
+         ======================================================== -->
+    <aside class="picker-panel" id="pickerPanel">
+      
+      <!-- Panel Header Bar (THEY MAKES Branding) -->
+      <div class="picker-header">
+        <div class="brand" title="THEY MAKES // DESIGN • DEVELOP • DELIVER">
+          <div class="brand-symbol theymakes-brand-logo">
+            <img src="they-makes-profile-picture.svg" alt="They Makes Logo" class="brand-logo-img" />
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-wrap">
+              <span class="brand-title">THEY MAKES</span>
+              <span class="brand-accent-dot" title="Signature Dot"></span>
+            </div>
+            <div class="brand-sub-wrap">
+              <span class="brand-tagline">DESIGN • DEVELOP • DELIVER</span>
+              <span class="brand-badge" id="styleCounterBadge">244 MOVEMENTS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="picker-quick-actions">
+          <button class="action-btn" id="randomBtn" title="Surprise Me (Press R or Space)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <circle cx="8" cy="8" r="1.5" fill="currentColor"></circle>
+              <circle cx="16" cy="16" r="1.5" fill="currentColor"></circle>
+              <circle cx="8" cy="16" r="1.5" fill="currentColor"></circle>
+              <circle cx="16" cy="8" r="1.5" fill="currentColor"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+            <span>Surprise</span>
+          </button>
+
+          <button class="action-btn" id="openGridBtn" title="Full Grid Gallery (Press G)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Grid</span>
+          </button>
+
+          <button class="action-btn highlight-lab" id="openPromptLabBtn" title="Launch AI Prompt Lab (Press P)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+            <span>Prompt Lab</span>
+          </button>
+
+          <button class="action-btn icon-only" id="favFilterBtn" title="Show Bookmarked Styles">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+
+          <button class="action-btn icon-only" id="shortcutsBtn" title="Keyboard Shortcuts Cheat-Sheet (Press ?)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="picker-search-container">
+        <div class="picker-search-box">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="picker-search-input" 
+            placeholder="Search by name, era, keyword... (Press /)" 
+            autocomplete="off" 
+            spellcheck="false"
+          />
+          <kbd class="kbd-shortcut">/</kbd>
+          <button class="search-clear-btn" id="searchClearBtn" title="Clear search" style="display: none;">✕</button>
+        </div>
+
+        <!-- Category Scroll Tabs -->
+        <div class="category-tabs" id="categoryTabs">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- Active Specimen Information (Selected Design Breakdown) -->
+      <section class="active-specimen-card" id="specimenCard">
+        <div class="specimen-meta-top">
+          <span class="category-tag-badge" id="frameCategoryBadge">Category</span>
+          <span class="index-tag-badge" id="frameIndexBadge">001 / 244</span>
+        </div>
+
+        <div class="specimen-title-row">
+          <h1 class="specimen-title" id="specimenTitle">Select Design</h1>
+          <span class="specimen-era" id="specimenEra">—</span>
+        </div>
+
+        <p class="specimen-description" id="specimenDescription">
+          Loading style definition and visual signature...
+        </p>
+
+        <!-- AI Prompt Direct Copy Card -->
+        <div class="ai-prompt-box">
+          <div class="ai-prompt-header">
+            <div class="ai-prompt-badge">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+              </svg>
+              <span>AI PROMPT KEYWORD DIRECTIVE</span>
+            </div>
+            <div class="ai-btn-group">
+              <button class="ai-pill-btn primary" id="copyAiPromptBtn" title="Copy full prompt to direct Midjourney / DALL-E / Flux / ChatGPT">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy AI Prompt</span>
+              </button>
+              <button class="ai-pill-btn lab-btn" id="cardPromptLabBtn" title="Open AI Prompt Lab for custom subjects">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>Customize</span>
+              </button>
+              <button class="ai-pill-btn secondary" id="copyAiKeywordsBtn" title="Copy style keywords">
+                <span>Keywords</span>
+              </button>
+            </div>
+          </div>
+          <div class="ai-prompt-content" id="aiPromptText">
+            in the design style of...
+          </div>
+        </div>
+
+        <!-- Color Swatches & Standard Tools -->
+        <div class="specimen-interactive-row">
+          <div class="swatches-group">
+            <span class="swatches-label">Palette:</span>
+            <div class="palette-swatches" id="paletteSwatches" title="Click color to copy HEX or set as aura">
+              <!-- Swatches injected via JS -->
+            </div>
+            <button class="palette-copy-btn" id="copyPaletteBtn" title="Copy All 3 Hex Colors">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Palette</span>
+            </button>
+          </div>
+
+          <div class="specimen-actions-group">
+            <button class="specimen-tool-btn" id="copyNameBtn" title="Copy Style Name">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Name</span>
+            </button>
+            <button class="specimen-tool-btn" id="exportBriefBtn" title="Copy Creative Brief Card (Markdown)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <span>Brief</span>
+            </button>
+            <button class="specimen-tool-btn" id="favoriteToggleBtn" title="Bookmark style">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span>Save</span>
+            </button>
+            <button class="specimen-tool-btn" id="downloadBtn" title="Download High-Res Specimen">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="specimen-tags" id="specimenTags">
+          <!-- Tag pills injected via JS -->
+        </div>
+      </section>
+
+      <!-- Scrollable Design Style Catalog / Picker List -->
+      <div class="collection-section">
+        <div class="collection-header">
+          <span class="collection-title">DESIGN EXPLORER</span>
+          <span class="collection-count" id="collectionCount">Showing 244 styles</span>
+        </div>
+
+        <div class="picker-style-list" id="pickerStyleList">
+          <!-- 244 Style Cards injected via JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================================================
+         RIGHT HALF: THE HUGE MASSIVE DESIGN VIEWER WITH ADVANCED ZOOM
+         ======================================================== -->
+    <main class="viewer-panel" id="viewerPanel">
+      
+      <!-- Giant Viewing Frame Stage -->
+      <div class="viewer-stage" id="viewerStage">
+        
+        <!-- Ambient Dynamic Backdrop Halo -->
+        <div class="viewer-ambient-halo" id="viewerAmbientHalo"></div>
+
+        <!-- Floating Viewer Header Overlays -->
+        <div class="viewer-floating-top-left">
+          <span class="viewer-badge-index" id="viewerBadgeIndex">001 / 244</span>
+          <span class="viewer-badge-category" id="viewerBadgeCategory">Design Category</span>
+          <span class="theymakes-verified-tag">THEY MAKES VERIFIED</span>
+        </div>
+
+        <div class="viewer-floating-top-right">
+          <!-- Split Compare Mode Button -->
+          <button class="viewer-glass-btn" id="toggleCompareBtn" title="Compare side-by-side with another style (Press X)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="9" height="18" rx="2"></rect>
+              <rect x="13" y="3" width="9" height="18" rx="2"></rect>
+            </svg>
+            <span class="btn-label-text">Compare</span>
+          </button>
+
+          <!-- Aspect Ratio Framing Presets -->
+          <button class="viewer-glass-btn" id="aspectRatioBtn" title="Framing Presets: Fit / 1:1 Square / 4:5 Portrait / 9:16 Reels / 16:9 Cinema">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+            <span class="btn-label-text" id="aspectRatioLabel">Fit</span>
+          </button>
+
+          <button class="viewer-glass-btn" id="viewerAiBtn" title="Copy AI Style Prompt (Press C)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+            <span class="btn-label-text">AI Prompt</span>
+          </button>
+
+          <button class="viewer-glass-btn" id="viewerPrevBtn" title="Previous Style (← or H)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <button class="viewer-glass-btn" id="viewerNextBtn" title="Next Style (→ or L)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <button class="viewer-glass-btn" id="fullscreenBtn" title="Fullscreen View (Press F)">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Arrows on Viewer Sides -->
+        <button class="viewer-nav-side nav-left" id="prevBtn" title="Previous Style (←)">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="viewer-nav-side nav-right" id="nextBtn" title="Next Style (→)">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Image Presentation Canvas with Advanced Pan & Zoom Container -->
+        <div class="viewer-canvas" id="viewerCanvas">
+          <!-- Skeleton Loading -->
+          <div class="image-skeleton" id="imageSkeleton">
+            <div class="skeleton-spinner"></div>
+          </div>
+
+          <!-- Framing Mask Wrapper (Handles Fit / 1:1 / 4:5 / 9:16 / 16:9) -->
+          <div class="framing-mask-container" id="framingMaskContainer">
+            <!-- Interactive Pan & Zoom Wrapper -->
+            <div class="zoom-pan-viewport" id="zoomPanViewport">
+              <img 
+                id="mainArtImage" 
+                class="viewer-large-image" 
+                src="" 
+                alt="Design Style Specimen" 
+                loading="eager"
+                draggable="false"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Compare Mode Stage Overlay (Side-by-Side Dual View) -->
+        <div class="compare-stage" id="compareStage" style="display: none;">
+          <!-- Left: Style A -->
+          <div class="compare-pane compare-pane-a">
+            <div class="compare-pane-header">
+              <span class="compare-tag">PRIMARY</span>
+              <h3 class="compare-style-title" id="compareTitleA">Style A</h3>
+              <span class="compare-style-era" id="compareEraA">—</span>
+            </div>
+            <div class="compare-image-wrap">
+              <img id="compareImgA" src="" alt="Style A" draggable="false" />
+            </div>
+            <div class="compare-pane-footer">
+              <div class="compare-swatches" id="compareSwatchesA"></div>
+              <button class="compare-copy-btn" id="compareCopyBtnA">Copy Prompt</button>
+            </div>
+          </div>
+
+          <div class="compare-divider-bar">
+            <div class="compare-divider-badge">VS</div>
+          </div>
+
+          <!-- Right: Style B -->
+          <div class="compare-pane compare-pane-b">
+            <div class="compare-pane-header">
+              <span class="compare-tag">COMPARE WITH</span>
+              <div class="compare-select-wrap">
+                <select id="compareSelectB" class="compare-select-dropdown">
+                  <!-- Injected via JS -->
+                </select>
+              </div>
+              <span class="compare-style-era" id="compareEraB">—</span>
+            </div>
+            <div class="compare-image-wrap">
+              <img id="compareImgB" src="" alt="Style B" draggable="false" />
+            </div>
+            <div class="compare-pane-footer">
+              <div class="compare-swatches" id="compareSwatchesB"></div>
+              <button class="compare-copy-btn" id="compareCopyBtnB">Copy Prompt</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Zoom Controls Floating Toolbar -->
+        <div class="viewer-zoom-bar" id="viewerZoomBar">
+          <button class="zoom-action-btn" id="zoomOutBtn" title="Zoom Out (Scroll Down or -)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          
+          <button class="zoom-indicator-btn" id="zoomLevelBtn" title="Click to Reset Zoom (100%)">
+            <span id="zoomLevelText">100%</span>
+          </button>
+
+          <button class="zoom-action-btn" id="zoomInBtn" title="Zoom In (Scroll Up or +)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+
+          <div class="zoom-bar-divider"></div>
+
+          <button class="zoom-action-btn" id="zoomResetBtn" title="Reset to Fit">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <polyline points="3 3 3 8 8 8"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Floating Bottom Title Pill on Viewer -->
+        <div class="viewer-floating-bottom">
+          <div class="viewer-title-chip">
+            <span class="chip-title" id="viewerChipTitle">Art Deco</span>
+            <span class="chip-divider">•</span>
+            <span class="chip-era" id="viewerChipEra">1920s – 1930s</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Full Gallery Grid View Modal -->
+  <div class="modal-backdrop" id="gridModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title">Design Movement Library</h2>
+          <span class="modal-subtitle">Browse all 244 design styles</span>
+        </div>
+        <div class="modal-search-wrapper">
+          <input type="text" id="modalSearchInput" placeholder="Filter movements..." class="modal-search-input" />
+        </div>
+        <button class="modal-close-btn" id="closeGridBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-filter-bar" id="modalFilterBar">
+        <!-- Category pills injected via JS -->
+      </div>
+
+      <div class="modal-grid-content" id="modalGridContent">
+        <!-- 244 cards injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced Feature: AI Prompt Lab & Customizer Studio Modal -->
+  <div class="modal-backdrop" id="promptLabModal" aria-hidden="true">
+    <div class="modal-dialog prompt-lab-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="prompt-lab-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>THEY MAKES PROMPT LAB</span>
+          </div>
+          <h2 class="modal-title">AI Prompt Customizer & Generator</h2>
+          <span class="modal-subtitle" id="promptLabStyleName">Active Style: Art Deco</span>
+        </div>
+        <button class="modal-close-btn" id="closePromptLabBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="prompt-lab-body">
+        <!-- Subject Input -->
+        <div class="prompt-lab-section">
+          <label class="prompt-lab-label" for="labSubjectInput">
+            <span>1. What do you want to create? (Subject / Concept)</span>
+            <button class="lab-suggest-btn" id="labSurpriseSubjectBtn">🎲 Surprise Concept</button>
+          </label>
+          <input 
+            type="text" 
+            id="labSubjectInput" 
+            class="prompt-lab-input" 
+            placeholder="e.g. A luxury electric sports car charging at twilight, or perfume bottle packaging..." 
+            value="A futuristic architectural pavilion at sunset"
+          />
+        </div>
+
+        <!-- Target AI Model Preset -->
+        <div class="prompt-lab-section">
+          <label class="prompt-lab-label">2. Target AI Engine Preset</label>
+          <div class="prompt-model-pills" id="promptModelPills">
+            <button class="model-pill active" data-model="midjourney">Midjourney v6</button>
+            <button class="model-pill" data-model="dalle">DALL-E 3</button>
+            <button class="model-pill" data-model="flux">Flux 1.1 Pro</button>
+            <button class="model-pill" data-model="sd">Stable Diffusion 3.5</button>
+            <button class="model-pill" data-model="gemini">Gemini Imagen 3</button>
+          </div>
+        </div>
+
+        <!-- Aspect Ratio Selection -->
+        <div class="prompt-lab-section">
+          <label class="prompt-lab-label">3. Target Output Aspect Ratio</label>
+          <div class="prompt-ratio-pills" id="promptRatioPills">
+            <button class="ratio-pill active" data-ar="16:9">16:9 (Landscape / Hero)</button>
+            <button class="ratio-pill" data-ar="1:1">1:1 (Square / Feed)</button>
+            <button class="ratio-pill" data-ar="4:5">4:5 (Portrait / Instagram)</button>
+            <button class="ratio-pill" data-ar="9:16">9:16 (Stories / Mobile)</button>
+            <button class="ratio-pill" data-ar="21:9">21:9 (Ultrawide Cinema)</button>
+          </div>
+        </div>
+
+        <!-- Lighting & Material Modifiers -->
+        <div class="prompt-lab-section">
+          <label class="prompt-lab-label">4. Creative Lighting & Visual Modifiers (Optional)</label>
+          <div class="prompt-modifier-pills" id="promptModifierPills">
+            <button class="mod-pill active" data-mod="volumetric lighting">Volumetric Lighting</button>
+            <button class="mod-pill active" data-mod="35mm analog film grain">35mm Film Grain</button>
+            <button class="mod-pill" data-mod="octane 3D render">Octane 3D</button>
+            <button class="mod-pill" data-mod="dramatic chiaroscuro">Chiaroscuro</button>
+            <button class="mod-pill" data-mod="macro photography">Macro Detail</button>
+            <button class="mod-pill" data-mod="minimalist high-key">Minimalist</button>
+            <button class="mod-pill" data-mod="studio rim lighting">Studio Lighting</button>
+          </div>
+        </div>
+
+        <!-- Live Generated Prompt Preview -->
+        <div class="prompt-lab-preview-box">
+          <div class="preview-header">
+            <span class="preview-title">GENERATED PROMPT DIRECTIVE</span>
+            <div class="preview-actions">
+              <button class="lab-copy-btn primary" id="labCopyPromptBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Customized Prompt</span>
+              </button>
+            </div>
+          </div>
+          <div class="preview-code-block" id="labPromptOutput">
+            Loading tailored prompt directive...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced Feature: Keyboard Shortcuts Cheat-Sheet Modal -->
+  <div class="modal-backdrop" id="shortcutsModal" aria-hidden="true">
+    <div class="modal-dialog shortcuts-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title">Keyboard Shortcuts</h2>
+          <span class="modal-subtitle">Master navigation in THEY MAKES Studio</span>
+        </div>
+        <button class="modal-close-btn" id="closeShortcutsBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="shortcuts-content">
+        <div class="shortcut-group">
+          <h4 class="shortcut-group-title">Navigation</h4>
+          <div class="shortcut-row"><span class="shortcut-desc">Next / Previous style</span><div class="shortcut-keys"><kbd>→</kbd> <kbd>←</kbd> or <kbd>L</kbd> <kbd>H</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Random movement (Surprise)</span><div class="shortcut-keys"><kbd>Space</kbd> or <kbd>R</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Focus search box</span><div class="shortcut-keys"><kbd>/</kbd></div></div>
+        </div>
+
+        <div class="shortcut-group">
+          <h4 class="shortcut-group-title">Studio & Pro Tools</h4>
+          <div class="shortcut-row"><span class="shortcut-desc">Copy AI prompt directive</span><div class="shortcut-keys"><kbd>C</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Open AI Prompt Lab</span><div class="shortcut-keys"><kbd>P</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Toggle Split Compare Mode</span><div class="shortcut-keys"><kbd>X</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Toggle Fullscreen Lightbox</span><div class="shortcut-keys"><kbd>F</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Toggle Movement Grid Library</span><div class="shortcut-keys"><kbd>G</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Open Shortcuts Cheat-Sheet</span><div class="shortcut-keys"><kbd>?</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Close any modal / exit</span><div class="shortcut-keys"><kbd>Esc</kbd></div></div>
+        </div>
+
+        <div class="shortcut-group">
+          <h4 class="shortcut-group-title">Advanced Pan & Zoom</h4>
+          <div class="shortcut-row"><span class="shortcut-desc">Zoom in / Zoom out</span><div class="shortcut-keys"><kbd>+</kbd> <kbd>-</kbd> or Mouse Wheel</div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Pan around magnified image</span><div class="shortcut-keys"><kbd>Click & Drag</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Toggle 1.0x Fit and 2.4x Zoom</span><div class="shortcut-keys"><kbd>Double Click</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-desc">Reset Zoom to Fit</span><div class="shortcut-keys"><kbd>0</kbd></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Overlay (With Advanced Zoom) -->
+  <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+    <div class="lightbox-top-bar">
+      <div class="lightbox-caption">
+        <span class="lightbox-title" id="lightboxTitle"></span>
+        <span class="lightbox-era" id="lightboxEra"></span>
+      </div>
+      <div class="lightbox-tools">
+        <button class="lightbox-tool-btn" id="lightboxCopyAiBtn" title="Copy AI Style Prompt">
+          <span>✨ Copy AI Prompt</span>
+        </button>
+        <button class="lightbox-close-btn" id="closeLightboxBtn" aria-label="Close fullscreen view">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <div class="lightbox-image-wrapper" id="lightboxViewport">
+      <img id="lightboxImage" src="" alt="Full size preview" draggable="false" />
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toast">
+    <span class="toast-icon">✓</span>
+    <span class="toast-text" id="toastText">Action completed</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
