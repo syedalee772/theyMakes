@@ -1,0 +1,19 @@
+{
+  "name": "theymakes-ai-platform",
+  "version": "1.0.0",
+  "description": "TheyMakes - Freemium AI Image Generation Platform & Prompt Library",
+  "main": "api/generate.js",
+  "scripts": {
+    "start": "node -e \"console.log('Use vercel dev or py -3 -m http.server 8000 for local testing')\"",
+    "build": "node -e \"console.log('Build completed')\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

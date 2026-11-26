@@ -1,103 +1,47 @@
-# THEY MAKES // Design Style & AI Direction Studio
-> **DESIGN • DEVELOP • DELIVER** — An agency-grade, interactive design movement encyclopedia & generative AI direction laboratory showcasing **244 iconic design aesthetics**.
+# THEY MAKES // Complete Design & Animation Studio Suite
+> **DESIGN • DEVELOP • DELIVER** — An agency-grade, unified studio suite showcasing **244 design movements**, **50 logo archetypes**, **42 typography classifications**, **36 grid & layout systems**, **32 color schemes & harmonies**, and **16 animation production traditions** (**420 total systems** across 6 specialized studios).
 
 ---
 
-## ⚡ What's New
+## ⚡ Unified Studios Overview
 
-### 1. 🖼️ Pristine WebP Conversion (78.3% File Size Reduction with Zero Visual Compromise)
-- **High-Fidelity WebP Encoding**: All 244 high-resolution master images and thumbnails converted to modern WebP using `quality=95` with `method=6` compression.
-- **Dramatically Lighter Footprint**: Total asset directory size slashed from **778.7 MB down to 169.2 MB** (saving over **609 MB**), accelerating page load and rendering performance across all devices.
-- **Zero Quality Loss**: Pixel-for-pixel fidelity, crystal-clear line art, rich tonal gradients, and full color accuracy preserved without visible artifacts.
+### 1. 🎞️ Dedicated Studio: Animation Styles Archive (`videos.html`)
+A complete animation history and production laboratory featuring **16 curated animation traditions with native HD 9:16 MP4 video specimens**:
 
-### 2. 📚 244 Curated Design Movements (56 New Movements Integrated)
-- Expanded from 188 to **244 verified design aesthetics** across 16 primary disciplines:
-  - **Retro & Vintage** (40 movements)
-  - **Counterculture & Raw** (31 movements)
-  - **Modernism & Avant-Garde** (30 movements)
-  - **Digital & UI** (29 movements)
-  - **Illustration & 3D** (28 movements)
-  - **Art History & Classic** (26 movements)
-  - **Sci-Fi & Futurism** (14 movements)
-  - **Craft & Materiality** (10 movements)
-  - **Fine Art & Tradition** (7 movements)
-  - **Fashion & Lifestyle** (6 movements)
-  - **Architecture & Interior** (5 movements)
-  - **3D & Immersive** (5 movements)
-  - **Pop & Playful** (4 movements)
-  - **Abstract & Modern** (3 movements)
-  - **Print & Editorial** (3 movements)
-  - **Minimalism & Clean** (3 movements)
-- Every style includes high-resolution artwork, responsive thumbnails, 3-stop dominant color extraction, and tailored AI prompt directives.
+1. **Cel Animation (Traditional / Classical 2D)** — Hand-drawn graphite keyframes traced onto celluloid sheets, dynamic squash & stretch arcs, multiplane depth.
+2. **Rotoscoping** — Live-action performance traced frame by frame, capturing human weight and biomechanical kinematics.
+3. **Anime (Japanese Animation)** — High-contrast emotional expressions, luminous backgrounds, cinematic camera panning, and stylized cel shading.
+4. **Claymation (Clay Animation)** — Plasticine sculpting, thumbprint tactile textures, physical armature articulation, and organic volume deformation.
+5. **Puppet Animation** — Ball-and-socket metal armatures, precision 3D-printed face replacement systems, and tactile physical lighting.
+6. **Cut-Out Animation** — Segmented 2D flat paper or digital collage cutouts moving along multiplane levels.
+7. **Silhouette Animation** — Backlit black cardboard silhouette figures articulated on light tables, high-contrast chiaroscuro.
+8. **Pixilation (Live-Action Stop-Motion)** — Human actors filmed frame-by-frame as physical stop-motion puppets defying gravity.
+9. **3D Computer Animation (CGI / Polished)** — Physically based rendering (PBR), subsurface skin scattering, raytraced lighting, and simulated soft tissue.
+10. **Stylized Hybrid 3D (Comic-Shader)** — Stepped framerates (on twos), halftones, visible graphic ink lines, and comic-book print textures.
+11. **Vector (Flash / Cutout Digital 2D)** — Scalable vector shapes, bezier curve deformations, inverse kinematics, and clean lineart.
+12. **Motion Capture (MoCap)** — Optical markers and inertial sensors tracking biological human performances mapped onto 3D digital rigs.
+13. **Paint-on-Glass Animation** — Slow-drying oil paints manipulated directly under the camera lens on illuminated glass plates.
+14. **Pinscreen Animation** — Up to a million sliding steel pins creating delicate chiaroscuro shadow mezzotint engravings.
+15. **Sand Animation** — Microscopic grains of colored sand manipulated directly on illuminated lightboxes with fingers and brushes.
+16. **Direct-on-Film Animation (Camera-less)** — Celluloid film stock physically scratched, etched, and hand-painted directly with needles and dyes.
 
-### 3. 🏢 Brand Identity: THEY MAKES
-- Official agency branding inspired by **[@theymakes](https://www.instagram.com/theymakes)** (`DESIGN • DEVELOP • DELIVER`).
-- Embedded SVG mark (`they-makes-profile-picture.svg`) with signature vermilion red dot accent (`#D9381E`), deep onyx background (`#111111`), and crisp typography.
-
-### 4. 🔬 Studio Features & Resilient Layout
-- **Rock-Solid Grid Layout**: Rigid item min-heights (`134px`) prevent flex card squishing or 4px row collapse across all screen aspect ratios.
-- **✨ AI Prompt Lab (Customizer Studio)**:
-  - Custom subject & scene input with 🎲 Surprise Concept generator.
-  - Model engine presets: **Midjourney v6**, **DALL-E 3**, **Flux 1.1 Pro**, **Stable Diffusion 3.5**, and **Gemini Imagen 3**.
-  - Target aspect ratio chips (`16:9`, `1:1`, `4:5`, `9:16`, `21:9`).
-  - Creative visual modifier toggles (*Volumetric Lighting*, *35mm Film Grain*, *Octane 3D*, *Chiaroscuro*, *Macro Detail*, *Minimalist High-Key*, *Studio Lighting*).
-  - Real-time generated prompt output with one-click copy (Press <kbd>P</kbd>).
-- **⇄ Dual-Style Split Compare Mode**:
-  - Compare any two movements side-by-side with split-screen dual viewports (Press <kbd>X</kbd>).
-- **📐 Aspect Ratio & Social Framing Masks**:
-  - Cycle framing masks: `Fit (Free)`, `1:1 (Square / Feed)`, `4:5 (Instagram Portrait)`, `9:16 (Stories / Reels)`, and `16:9 (Cinema / Banner)`.
-- **🎨 Interactive Palette Lab & Ambient Aura**:
-  - Click any color swatch to copy its exact HEX code and set it as the dynamic ambient halo.
-- **⌨️ Keyboard Shortcuts Cheat-Sheet Modal**: Press <kbd>?</kbd>.
+#### 🎥 Video Player Features
+- **Native 9:16 Frame**: Phone & Reel framing natively tailored to the 720×1280 vertical video specimens.
+- **Aspect Ratio Switcher**: One-click toggle between `9:16 Vertical` (phone/reel frame) and `16:9 Cinema` (desktop widescreen).
+- **Ambient Glow Backdrop**: Dynamic real-time color glow blurred behind the video frame reflecting the specimen palette.
+- **Scrubber Timeline**: Interactive seeking bar, elapsed time / duration timecode (`00:03 / 00:10`), and speed controls (`0.5x`, `1.0x`, `2.0x`).
+- **Sound / Mute Controls**: One-click audio toggle (<kbd>M</kbd>).
+- **Keyboard Shortcuts**: <kbd>Space</kbd> (Play/Pause), <kbd>R</kbd> (Random Style), <kbd>C</kbd> (Copy AI Prompt), <kbd>M</kbd> (Mute), and <kbd>←</kbd> / <kbd>→</kbd> (Navigate).
 
 ---
 
-## ⌨️ Keyboard Shortcuts
-
-| Shortcut | Action |
-|---|---|
-| <kbd>→</kbd> / <kbd>←</kbd> or <kbd>L</kbd> / <kbd>H</kbd> | Next / Previous style |
-| <kbd>Space</kbd> or <kbd>R</kbd> | Surprise / Random movement |
-| <kbd>C</kbd> | Copy AI Prompt Directive |
-| <kbd>P</kbd> | Open AI Prompt Lab Studio |
-| <kbd>X</kbd> | Toggle Split Compare Mode |
-| <kbd>G</kbd> | Open Full Movement Grid Library |
-| <kbd>F</kbd> | Open Fullscreen Lightbox |
-| <kbd>/</kbd> | Focus Search Box |
-| <kbd>+</kbd> / <kbd>-</kbd> or Mouse Wheel | Zoom in / Zoom out (1.0x to 5.0x) |
-| Click & Drag | Pan around magnified artwork |
-| Double Click | Toggle 1.0x Fit and 2.4x Zoom |
-| <kbd>0</kbd> | Reset Zoom to Fit |
-| <kbd>?</kbd> | Open Shortcuts Cheat-Sheet |
-| <kbd>Esc</kbd> | Close any modal / exit compare / reset zoom |
+### 2. 🗂️ Unified Slide-In Studio Drawer (Images & Videos)
+- **Three-Lines Menu Button (`#navDrawerBtn`)**: Accessible at the top-left corner across all 6 studio apps.
+- **Media Switcher Tabs**:
+  - `Image Studios (5)`: Design Styles (244), Logo Archive (50), Typography (42), Grids (36), Colors (32).
+  - `Video Studios (1)`: Animation Styles Archive (16).
 
 ---
 
-## 🚀 Running the Studio
-
-### Option 1: Direct File Open
-Open [index.html](file:///d:/antigravity/design%20picker/index.html) in any modern browser (Chrome, Edge, Firefox, Safari).
-
-### Option 2: Local HTTP Server
-Double-click `start_server.bat` or run:
-```bash
-python -m http.server 8000
-```
-Then visit [http://localhost:8000](http://localhost:8000).
-
----
-
-## 📁 Repository Structure
-
-```text
-├── index.html                   # Studio UI with Split Stage, Modals & Controls
-├── styles.css                   # THEY MAKES branding, layout, masks & modal styles
-├── app.js                       # Logic for Pan/Zoom, Prompt Lab, Compare, Framing
-├── data.js                      # 244 verified design movements with palettes & prompts
-├── they-makes-profile-picture.svg # Official THEY MAKES brand logo mark
-├── design styles/               # 244 high-resolution WebP master artworks (q95)
-├── thumbnails/                  # 244 optimized 360px WebP previews (q92)
-├── generate_data.py             # Metadata catalog & dataset generator
-├── convert_images.py            # High-fidelity WebP converter
-└── start_server.bat             # Quick launch Windows server
-```
+### 3. 🌑 Pure Obsidian Dark Theme Enforced
+- System locked to `#07080c` obsidian with vibrant vermilion accents across all 6 studios.

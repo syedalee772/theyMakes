@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheyMakes — Admin Studio & Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    try{
+      var saved = localStorage.getItem('theymakes_theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/api/config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="theymakes-platform.js"></script>
+<style>
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f8fb;
+  --panel: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --line: rgba(0, 0, 0, 0.08);
+  --text-primary: #121217;
+  --text-secondary: #4a4954;
+  --muted: #6b6a78;
+  --violet: #6e56cf;
+  --nav-bg: rgba(248, 248, 251, 0.82);
+  --modal-prompt-bg: #f3f3f7;
+  --badge-violet-bg: rgba(110, 86, 207, 0.08);
+  --badge-violet-color: #6e56cf;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050508;
+  --panel: #111116;
+  --card-bg: linear-gradient(125deg, rgba(24, 24, 34, 0.98), rgba(15, 15, 21, 0.98));
+  --card-border: rgba(156, 145, 255, 0.18);
+  --line: rgba(255, 255, 255, 0.105);
+  --text-primary: #f7f7fb;
+  --text-secondary: #c0bfca;
+  --muted: #a5a5b2;
+  --violet: #b78cff;
+  --nav-bg: rgba(5, 5, 8, 0.65);
+  --modal-prompt-bg: #09090d;
+  --badge-violet-bg: rgba(151, 99, 255, 0.07);
+  --badge-violet-color: #c6a0ff;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.nav{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6.1%;background:var(--nav-bg);backdrop-filter:blur(14px);}
+.brand{display:flex;align-items:center;color:var(--text-primary);text-decoration:none;font-family:Manrope,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.8px}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 18px;font-size:12.5px;font-weight:600;text-decoration:none;border-radius:9999px;border:1px solid var(--line);background:var(--panel);color:var(--text-primary)!important;transition:all .2s;}
+.nav-cta:hover{background:var(--text-primary);color:var(--bg)!important;}
+
+.admin-container {
+  max-width: 1200px;
+  margin: 40px auto 80px;
+  padding: 0 24px;
+}
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.metric-box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 22px;
+}
+.metric-val {
+  font-family: Manrope, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 4px 0 0;
+}
+
+.table-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+th {
+  background: var(--modal-prompt-bg);
+  padding: 14px 18px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-secondary);
+}
+tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <a class="brand" href="index.html">TheyMakes</a>
+    <span style="font-size:11px; padding:3px 8px; border-radius:8px; background:var(--badge-violet-bg); color:var(--badge-violet-color); font-weight:700;">ADMIN</span>
+  </div>
+  <div style="display:flex; gap:12px;">
+    <a href="dashboard.html" class="nav-cta">User Dashboard</a>
+    <a href="index.html" class="nav-cta">Back to Site</a>
+  </div>
+</header>
+
+<main class="admin-container">
+  <div id="adminAuthCheck" style="text-align:center; padding:80px 20px;">
+    <h2>Verifying Administrator Privileges...</h2>
+    <p style="color:var(--muted);">Checking token against secure admin endpoint.</p>
+  </div>
+
+  <div id="adminPanel" style="display:none;">
+    <h1 style="font-family:Manrope,sans-serif; font-size:30px; font-weight:800; margin-bottom:24px;">Platform Analytics & Controls</h1>
+
+    <!-- Metrics -->
+    <div class="admin-metrics">
+      <div class="metric-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Total Registered Users</div>
+        <div class="metric-val" id="metricTotalUsers">0</div>
+      </div>
+      <div class="metric-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Active Pro Members</div>
+        <div class="metric-val" id="metricProUsers" style="color:var(--violet);">0</div>
+      </div>
+      <div class="metric-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Total AI Generations</div>
+        <div class="metric-val" id="metricTotalGenerations">0</div>
+      </div>
+      <div class="metric-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase;">Generations Today</div>
+        <div class="metric-val" id="metricTodayGenerations">0</div>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-family:Manrope,sans-serif; margin:0;">Users & Memberships</h3>
+      <button class="nav-cta" onclick="loadAdminData()" style="font-size:11px; padding:6px 14px;">↻ Refresh</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User Email</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Current Tier</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Recent Generations Table -->
+    <h3 style="font-family:Manrope,sans-serif; margin:28px 0 14px;">Recent Generation Activity</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Prompt Directive</th>
+            <th>Model</th>
+            <th>Ratio</th>
+          </tr>
+        </thead>
+        <tbody id="gensTableBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+  let adminToken = '';
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const user = await window.TheyMakesAuth.getUser();
+    if (!user) {
+      document.getElementById('adminAuthCheck').innerHTML = `
+        <h2>Sign In Required</h2>
+        <p style="color:var(--muted);">You must be logged in with an administrator account to view this page.</p>
+        <button class="nav-cta" onclick="window.openAuthModal('signin')">Sign In</button>
+      `;
+      return;
+    }
+    loadAdminData();
+  });
+
+  async function loadAdminData() {
+    try {
+      adminToken = await window.TheyMakesAuth.getAuthToken();
+      const res = await fetch('/api/admin?action=overview', {
+        headers: { 'Authorization': `Bearer ${adminToken}` }
+      });
+
+      if (!res.ok) {
+        document.getElementById('adminAuthCheck').innerHTML = `
+          <h2 style="color:#ef4444;">Access Denied (403)</h2>
+          <p style="color:var(--muted);">This account does not have administrator privileges. Only users listed in ADMIN_EMAILS or marked as admin in database can view this panel.</p>
+          <a href="index.html" class="nav-cta" style="margin-top:12px;">Return to Home</a>
+        `;
+        return;
+      }
+
+      const data = await res.json();
+      document.getElementById('adminAuthCheck').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+
+      // Metrics
+      document.getElementById('metricTotalUsers').textContent = data.metrics.total_users;
+      document.getElementById('metricProUsers').textContent = data.metrics.pro_users;
+      document.getElementById('metricTotalGenerations').textContent = data.metrics.total_generations;
+      document.getElementById('metricTodayGenerations').textContent = data.metrics.today_generations;
+
+      // Users
+      const tbody = document.getElementById('usersTableBody');
+      tbody.innerHTML = '';
+      (data.recent_users || []).forEach(u => {
+        const tier = u.memberships?.[0]?.tier || 'free';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${u.email}</strong></td>
+          <td>${u.username || '—'}</td>
+          <td>${u.role}</td>
+          <td><span style="font-weight:700; color:${tier === 'pro' ? 'var(--violet)' : 'inherit'}">${tier.toUpperCase()}</span></td>
+          <td>
+            <button class="nav-cta" style="font-size:11px; padding:4px 10px;" onclick="toggleTier('${u.id}', '${tier === 'pro' ? 'free' : 'pro'}')">
+              Switch to ${tier === 'pro' ? 'Free' : 'Pro'}
+            </button>
+            <button class="nav-cta" style="font-size:11px; padding:4px 10px;" onclick="grantCredits('${u.id}', 10)">
+              +10 Credits
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Recent Generations
+      const gbody = document.getElementById('gensTableBody');
+      gbody.innerHTML = '';
+      (data.recent_generations || []).forEach(g => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${new Date(g.created_at).toLocaleTimeString()}</td>
+          <td style="max-width:400px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${g.prompt}</td>
+          <td><code style="font-size:11px;">${g.model_used.split('/').pop()}</code></td>
+          <td>${g.aspect_ratio || '1:1'}</td>
+        `;
+        gbody.appendChild(tr);
+      });
+
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  async function toggleTier(userId, targetTier) {
+    if (!confirm(`Switch user to ${targetTier.toUpperCase()}?`)) return;
+    await fetch('/api/admin', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${adminToken}`
+      },
+      body: JSON.stringify({
+        action: 'update_membership',
+        target_user_id: userId,
+        tier: targetTier
+      })
+    });
+    loadAdminData();
+  }
+
+  async function grantCredits(userId, count) {
+    await fetch('/api/admin', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${adminToken}`
+      },
+      body: JSON.stringify({
+        action: 'adjust_credits',
+        target_user_id: userId,
+        credits_adjustment: count
+      })
+    });
+    alert(`Granted ${count} credits to user!`);
+    loadAdminData();
+  }
+</script>
+</body>
+</html>

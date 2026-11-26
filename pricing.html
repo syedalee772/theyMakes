@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheyMakes — Membership Plans & Pro Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    try{
+      var saved = localStorage.getItem('theymakes_theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/api/config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="theymakes-platform.js"></script>
+<style>
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f8fb;
+  --panel: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --line: rgba(0, 0, 0, 0.08);
+  --text-primary: #121217;
+  --text-secondary: #4a4954;
+  --muted: #6b6a78;
+  --violet: #6e56cf;
+  --nav-bg: rgba(248, 248, 251, 0.82);
+  --search-bg: #ffffff;
+  --search-border: rgba(0, 0, 0, 0.12);
+  --pill-bg: rgba(0, 0, 0, 0.045);
+  --badge-violet-bg: rgba(110, 86, 207, 0.08);
+  --badge-violet-color: #6e56cf;
+  --gradient-heading: linear-gradient(100deg, #7c3aed 5%, #4f46e5 48%, #0284c7 95%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050508;
+  --panel: #111116;
+  --card-bg: linear-gradient(125deg, rgba(24, 24, 34, 0.98), rgba(15, 15, 21, 0.98));
+  --card-border: rgba(156, 145, 255, 0.18);
+  --line: rgba(255, 255, 255, 0.105);
+  --text-primary: #f7f7fb;
+  --text-secondary: #c0bfca;
+  --muted: #a5a5b2;
+  --violet: #b78cff;
+  --nav-bg: rgba(5, 5, 8, 0.65);
+  --search-bg: rgba(23, 23, 30, 0.88);
+  --search-border: rgba(255, 255, 255, 0.12);
+  --pill-bg: rgba(255, 255, 255, 0.065);
+  --badge-violet-bg: rgba(151, 99, 255, 0.07);
+  --badge-violet-color: #c6a0ff;
+  --gradient-heading: linear-gradient(100deg, #c99aff 5%, #9b9dff 48%, #74bdff 95%);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.nav{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;position:relative;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+.brand{display:flex;align-items:center;color:var(--text-primary);text-decoration:none;font-family:Manrope,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.8px;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:10px}
+@media (min-width: 1150px){.nav-links{position:absolute;left:50%;transform:translateX(-50%)}}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:12px;padding:8px 16px;border-radius:22px;transition:.2s;}
+.nav-links a:hover,.nav-links a.active{background:var(--pill-bg);color:var(--text-primary)}
+.nav-actions{display:flex;align-items:center;gap:12px;position:relative;z-index:110;flex-shrink:0}
+
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 18px;font-size:12.5px;font-weight:600;font-family:inherit;text-decoration:none;border-radius:9999px;cursor:pointer;border:1px solid var(--line);background:var(--pill-bg);color:var(--text-primary)!important;transition:all .2s;}
+.nav-cta:hover{background:var(--text-primary);color:var(--bg)!important;transform:translateY(-1px);}
+
+.pricing-hero {
+  text-align: center;
+  max-width: 800px;
+  margin: 50px auto 30px;
+  padding: 0 20px;
+}
+.pricing-hero h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin: 0 0 12px;
+}
+.pricing-hero p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  max-width: 860px;
+  margin: 40px auto 80px;
+  padding: 0 20px;
+}
+
+.pricing-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 36px 30px;
+  position: relative;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.1);
+}
+.pricing-card.pro {
+  border: 2px solid var(--violet);
+  box-shadow: 0 16px 45px rgba(110, 86, 207, 0.16);
+}
+.popular-ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(110,86,207,0.3);
+}
+
+.plan-title {
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+.plan-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+.price-currency {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.price-num {
+  font-family: Manrope, sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+}
+.price-period {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  flex: 1;
+}
+.features-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.feature-check {
+  color: var(--violet);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.pricing-card.is-current {
+  border: 2px solid #10b981;
+  box-shadow: 0 16px 42px rgba(16, 185, 129, 0.14);
+}
+.current-plan-ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.current-plan-btn {
+  opacity: 0.85;
+  cursor: default !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #059669 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  transform: none !important;
+}
+[data-theme="dark"] .current-plan-btn {
+  color: #34d399 !important;
+}
+
+.footer{max-width:1450px;margin:0 auto;padding:0 6.5% 26px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html">TheyMakes</a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="images.html">Images</a>
+    <a href="logos.html">Logos</a>
+    <a href="pricing.html" class="active">Pricing</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="nav-actions">
+  </div>
+</header>
+
+<section class="pricing-hero">
+  <div style="display:inline-block; padding:5px 12px; border-radius:20px; background:var(--badge-violet-bg); color:var(--badge-violet-color); font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:14px; letter-spacing:0.5px;">
+    Simple & Transparent
+  </div>
+  <h1>Choose the Plan for Your Creative Flow</h1>
+  <p>Start free with 3 daily generations or unlock 50 daily generations and commercial priority with Pro.</p>
+</section>
+
+<div class="pricing-grid">
+  <!-- Free Plan -->
+  <div class="pricing-card" id="freePlanCard">
+    <h3 class="plan-title">Free Creator</h3>
+    <p class="plan-desc">Perfect for browsing prompts and casual daily generations.</p>
+    <div class="plan-price">
+      <span class="price-currency">₹</span>
+      <span class="price-num">0</span>
+      <span class="price-period">/ forever</span>
+    </div>
+    <ul class="features-list">
+      <li><span class="feature-check">✓</span> 3 AI Image Generations per day</li>
+      <li><span class="feature-check">✓</span> Access to all 244+ curated prompt directives</li>
+      <li><span class="feature-check">✓</span> FLUX.1 Schnell image model</li>
+      <li><span class="feature-check">✓</span> Standard 1:1 square aspect ratio</li>
+      <li><span class="feature-check">✓</span> Download generated images in high resolution</li>
+      <li><span class="feature-check">✓</span> Save favorite prompts to library</li>
+      <li><span class="feature-check">✓</span> Personal generation history</li>
+    </ul>
+    <button id="freePlanBtn" class="nav-cta" style="width:100%; padding:14px; justify-content:center;" onclick="window.openAuthModal('signup')">Get Started Free</button>
+  </div>
+
+  <!-- Pro Plan -->
+  <div class="pricing-card pro" id="proPlanCard">
+    <div class="popular-ribbon" id="proRibbon">Most Popular</div>
+    <h3 class="plan-title" style="color:var(--violet);">TheyMakes Pro</h3>
+    <p class="plan-desc">For designers, creators, and power users who need high-speed creative power.</p>
+    <div class="plan-price">
+      <span class="price-currency">₹</span>
+      <span class="price-num">199</span>
+      <span class="price-period">/ month</span>
+    </div>
+    <ul class="features-list">
+      <li><span class="feature-check">✦</span> <strong>50 AI Image Generations per day</strong></li>
+      <li><span class="feature-check">✦</span> Priority ultra-fast generation queues</li>
+      <li><span class="feature-check">✦</span> Multiple aspect ratios (1:1, 16:9, 9:16, 4:5)</li>
+      <li><span class="feature-check">✦</span> Negative prompt & custom style modifiers</li>
+      <li><span class="feature-check">✦</span> Access to FLUX.1 Schnell & SDXL models</li>
+      <li><span class="feature-check">✦</span> Full commercial usage rights</li>
+      <li><span class="feature-check">✦</span> Priority creator support</li>
+    </ul>
+    <button id="proPlanBtn" class="nav-cta" style="width:100%; padding:14px; justify-content:center; background:var(--violet); color:#fff!important; border-color:var(--violet);" onclick="openProUpgradeModal()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      Upgrade to Pro (₹199)
+    </button>
+  </div>
+</div>
+
+<!-- Upgrade / Coming Soon Modal -->
+<div id="upgradeModal" class="tm-modal-backdrop">
+  <div class="tm-modal-card" style="max-width:440px; text-align:center;">
+    <button class="tm-modal-close" onclick="closeUpgradeModal()">✕</button>
+    <div style="width:52px;height:52px;border-radius:16px;background:var(--badge-violet-bg);color:var(--violet);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+    </div>
+    <h2 style="font-family:Manrope,sans-serif; font-size:24px; font-weight:800; margin:0 0 8px;">TheyMakes Pro</h2>
+    <p style="color:var(--text-secondary); font-size:13px; line-height:1.6; margin:0 0 20px;">
+      Our secure payment gateway (Razorpay) is currently in final verification.
+      Leave your email to reserve early access and receive a <strong>20% discount</strong> on launch day!
+    </p>
+    <div style="display:flex; gap:8px;">
+      <input type="email" id="waitlistEmail" placeholder="your-email@domain.com" class="tm-textarea" style="height:44px; margin-bottom:0;" />
+      <button class="nav-cta" style="padding:0 18px; background:var(--violet); color:#fff!important; border-color:var(--violet);" onclick="submitWaitlist()">Join</button>
+    </div>
+    <div id="waitlistSuccess" style="display:none; color:#10b981; font-size:12px; margin-top:12px; font-weight:600;">
+      ✓ You are on the early access priority list!
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>Crafted with ♥ by TheyMakes</div>
+  <div>© 2026 TheyMakes. All rights reserved.</div>
+</footer>
+
+<script>
+  function openProUpgradeModal() {
+    document.getElementById('upgradeModal').classList.add('open');
+  }
+  function closeUpgradeModal() {
+    document.getElementById('upgradeModal').classList.remove('open');
+  }
+  function submitWaitlist() {
+    const email = document.getElementById('waitlistEmail').value.trim();
+    if (!email) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+    document.getElementById('waitlistSuccess').style.display = 'block';
+    setTimeout(() => {
+      closeUpgradeModal();
+    }, 2000);
+  }
+
+  // Show "Current Plan" badge & disable current plan button when user is signed in
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!window.TheyMakesAuth) return;
+    try {
+      const user = await window.TheyMakesAuth.getUser();
+      if (!user) return; // Signed out -> keep pricing page exactly as-is
+
+      let tier = 'free';
+      try {
+        const token = await window.TheyMakesAuth.getAuthToken();
+        const res = await fetch('/api/credits', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.tier === 'pro') tier = 'pro';
+        }
+      } catch (_) {}
+
+      const freeCard = document.getElementById('freePlanCard');
+      const freeBtn = document.getElementById('freePlanBtn');
+      const proCard = document.getElementById('proPlanCard');
+      const proBtn = document.getElementById('proPlanBtn');
+      const proRibbon = document.getElementById('proRibbon');
+
+      const checkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      if (tier === 'pro') {
+        proCard.classList.add('is-current');
+        if (proRibbon) {
+          proRibbon.className = 'current-plan-ribbon';
+          proRibbon.innerHTML = `${checkSvg} Current Plan`;
+        }
+        proBtn.disabled = true;
+        proBtn.onclick = null;
+        proBtn.classList.add('current-plan-btn');
+        proBtn.innerHTML = `${checkSvg} Your Current Plan`;
+
+        freeBtn.textContent = 'Free Plan';
+        freeBtn.disabled = true;
+        freeBtn.onclick = null;
+        freeBtn.style.opacity = '0.6';
+        freeBtn.style.cursor = 'default';
+      } else {
+        freeCard.classList.add('is-current');
+        const ribbon = document.createElement('div');
+        ribbon.className = 'current-plan-ribbon';
+        ribbon.innerHTML = `${checkSvg} Current Plan`;
+        freeCard.insertBefore(ribbon, freeCard.firstChild);
+
+        freeBtn.disabled = true;
+        freeBtn.onclick = null;
+        freeBtn.classList.add('current-plan-btn');
+        freeBtn.innerHTML = `${checkSvg} Your Current Plan`;
+      }
+    } catch (err) {
+      console.warn('Pricing state sync warning:', err);
+    }
+  });
+</script>
+</body>
+</html>
