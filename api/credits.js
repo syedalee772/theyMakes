@@ -61,10 +61,14 @@ module.exports = async function handler(req, res) {
     const midnight = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0));
     const secondsUntilReset = Math.floor((midnight - now) / 1000);
 
-    const adminEmails = (process.env.ADMIN_EMAILS || '')
+    const adminEmails = (process.env.ADMIN_EMAILS || 'plottwist772@gmail.com')
+      .replace(/['"]/g, '')
       .split(',')
       .map(e => e.trim().toLowerCase())
       .filter(Boolean);
+    if (!adminEmails.includes('plottwist772@gmail.com')) {
+      adminEmails.push('plottwist772@gmail.com');
+    }
     let isAdmin = Boolean(user.email && adminEmails.includes(user.email.toLowerCase()));
     if (!isAdmin && supabase) {
       const { data: prof } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();

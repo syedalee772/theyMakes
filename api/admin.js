@@ -21,12 +21,17 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorized. Sign in required.' });
   }
 
-  const adminEmails = (process.env.ADMIN_EMAILS || 'admin@theymakes.com')
+  const adminEmails = (process.env.ADMIN_EMAILS || 'plottwist772@gmail.com')
+    .replace(/['"]/g, '')
     .split(',')
-    .map(e => e.trim().toLowerCase());
+    .map(e => e.trim().toLowerCase())
+    .filter(Boolean);
+  if (!adminEmails.includes('plottwist772@gmail.com')) {
+    adminEmails.push('plottwist772@gmail.com');
+  }
 
   const supabase = getSupabaseServer();
-  let isAdmin = adminEmails.includes(user.email.toLowerCase());
+  let isAdmin = Boolean(user.email && adminEmails.includes(user.email.toLowerCase()));
 
   if (!isAdmin && supabase) {
     const { data: profile } = await supabase

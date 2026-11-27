@@ -224,9 +224,33 @@ tr:last-child td { border-bottom: none; }
       });
 
       if (!res.ok) {
+        let errDetail = '';
+        try {
+          const errJson = await res.json();
+          errDetail = errJson.message || errJson.error || '';
+        } catch (_) {}
+
+        if (res.status === 404) {
+          document.getElementById('adminAuthCheck').innerHTML = `
+            <h2 style="color:#f59e0b;">Backend API Not Running Locally (404)</h2>
+            <p style="color:var(--muted); max-width:520px; margin:8px auto 16px;">Admin Studio requires the Node/Vercel serverless API (<code>/api/admin</code>). Please open Admin Studio on your live Vercel site or run <code>npx vercel dev</code> locally.</p>
+            <a href="https://theymakes.vercel.app/admin.html" class="nav-cta" style="margin-top:8px;">Open Live Admin Studio →</a>
+          `;
+          return;
+        }
+
+        if (res.status === 401) {
+          document.getElementById('adminAuthCheck').innerHTML = `
+            <h2>Session Verification Required (401)</h2>
+            <p style="color:var(--muted); max-width:520px; margin:8px auto 16px;">${errDetail || 'Please sign in with your administrator email (plottwist772@gmail.com) so Supabase can issue a live session token.'}</p>
+            <button class="nav-cta" onclick="window.openAuthModal('signin')">Sign In</button>
+          `;
+          return;
+        }
+
         document.getElementById('adminAuthCheck').innerHTML = `
-          <h2 style="color:#ef4444;">Access Denied (403)</h2>
-          <p style="color:var(--muted);">This account does not have administrator privileges. Only users listed in ADMIN_EMAILS or marked as admin in database can view this panel.</p>
+          <h2 style="color:#ef4444;">Access Denied (${res.status})</h2>
+          <p style="color:var(--muted);">${errDetail || 'This account does not have administrator privileges. Only users listed in ADMIN_EMAILS or marked as admin in database can view this panel.'}</p>
           <a href="index.html" class="nav-cta" style="margin-top:12px;">Return to Home</a>
         `;
         return;

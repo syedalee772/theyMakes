@@ -72,10 +72,14 @@ module.exports = async function handler(req, res) {
       : parseInt(process.env.FREE_DAILY_CREDITS || '3', 10);
     const usedToday = usageData ? usageData.generations_count : 0;
 
-    const adminEmails = (process.env.ADMIN_EMAILS || '')
+    const adminEmails = (process.env.ADMIN_EMAILS || 'plottwist772@gmail.com')
+      .replace(/['"]/g, '')
       .split(',')
       .map(e => e.trim().toLowerCase())
       .filter(Boolean);
+    if (!adminEmails.includes('plottwist772@gmail.com')) {
+      adminEmails.push('plottwist772@gmail.com');
+    }
     const isAdminEmail = Boolean(user.email && adminEmails.includes(user.email.toLowerCase()));
     const effectiveRole = (profile && profile.role === 'admin') || isAdminEmail ? 'admin' : 'user';
 
