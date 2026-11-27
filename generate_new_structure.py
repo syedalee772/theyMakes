@@ -2617,9 +2617,17 @@ render();
   if (!deckSection || !stage) return;
 
   const allLogos = Array.isArray(window.LOGO_TYPES) ? window.LOGO_TYPES : [];
-  const pickIndices = [0, 1, 5, 10, 16, 22, 28];
-  const picked = pickIndices
-    .map(i => allLogos[i])
+  const targetTitles = [
+    "Negative Space Logo",
+    "Monoline Icon",
+    "Continuous & Single-Line Logo",
+    "Architectural & Spatial Facade Mark",
+    "2.5D & Axonometric Logo",
+    "Seal & Stamp Logo",
+    "Gestalt & Optical Closure Logo"
+  ];
+  const picked = targetTitles
+    .map(t => allLogos.find(l => (l.title || "").toLowerCase() === t.toLowerCase()))
     .filter(Boolean);
   const logos7 = picked.length === 7 ? picked : allLogos.slice(0, 7);
 
@@ -3178,9 +3186,17 @@ render();
   if (!deckSection || !stage) return;
 
   const allLogos = Array.isArray(window.LOGO_TYPES) ? window.LOGO_TYPES : [];
-  const pickIndices = [0, 1, 5, 10, 16, 22, 28];
-  const picked = pickIndices
-    .map(i => allLogos[i])
+  const targetTitles = [
+    "Negative Space Logo",
+    "Monoline Icon",
+    "Continuous & Single-Line Logo",
+    "Architectural & Spatial Facade Mark",
+    "2.5D & Axonometric Logo",
+    "Seal & Stamp Logo",
+    "Gestalt & Optical Closure Logo"
+  ];
+  const picked = targetTitles
+    .map(t => allLogos.find(l => (l.title || "").toLowerCase() === t.toLowerCase()))
     .filter(Boolean);
   const logos7 = picked.length === 7 ? picked : allLogos.slice(0, 7);
 
@@ -3729,9 +3745,17 @@ render();
   if (!deckSection || !stage) return;
 
   const allLogos = Array.isArray(window.LOGO_TYPES) ? window.LOGO_TYPES : [];
-  const pickIndices = [0, 1, 5, 10, 16, 22, 28];
-  const picked = pickIndices
-    .map(i => allLogos[i])
+  const targetTitles = [
+    "Negative Space Logo",
+    "Monoline Icon",
+    "Continuous & Single-Line Logo",
+    "Architectural & Spatial Facade Mark",
+    "2.5D & Axonometric Logo",
+    "Seal & Stamp Logo",
+    "Gestalt & Optical Closure Logo"
+  ];
+  const picked = targetTitles
+    .map(t => allLogos.find(l => (l.title || "").toLowerCase() === t.toLowerCase()))
     .filter(Boolean);
   const logos7 = picked.length === 7 ? picked : allLogos.slice(0, 7);
 
