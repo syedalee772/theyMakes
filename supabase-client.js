@@ -14,9 +14,12 @@
 
   function initClient() {
     if (client) return client;
-    if (typeof window.supabase !== 'undefined' && DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON) {
+    const url = window.THEYMAKES_CONFIG?.SUPABASE_URL || DEFAULT_SUPABASE_URL;
+    const anon = window.THEYMAKES_CONFIG?.SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON;
+    if (typeof window.supabase !== 'undefined' && url && anon) {
       try {
-        client = window.supabase.createClient(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON);
+        client = window.supabase.createClient(url, anon);
+        try { localStorage.removeItem('theymakes_demo_user'); } catch(_) {}
       } catch (e) {
         console.warn('Failed to initialize Supabase client:', e);
       }

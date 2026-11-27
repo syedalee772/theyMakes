@@ -1081,7 +1081,7 @@ HEAD_EARLY_SCRIPT = """<script>
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/api/config.js"></script>
+<script src="/api/config"></script>
 <script src="supabase-client.js"></script>
 <script src="theymakes-platform.js"></script>"""
 
